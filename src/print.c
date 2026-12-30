@@ -8,7 +8,7 @@ void print_menu(const char *nombre_actual, int id_actual)
     printf("\t==== RPG: El Escapista de Mazmorras ====\n");
     printf("\t1. Consultar habitacion\n");
     printf("\t2. Mostrar habitaciones vecinas\n");
-    printf("\t3. Moverse a una habitacion vacia\n");
+    printf("\t3. Moverse a una habitacion vecina\n");
     printf("\t4. Buscar ruta hacia otra habitacion\n");
     printf("\t5. Explorar habitaciones alcanzables\n");
     printf("\t6. Mostrar todas las habitaciones\n");

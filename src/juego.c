@@ -1,4 +1,5 @@
 #include "juego.h"
+#include "comunes.h"
 
 void juego_inicializar(s_GameState *gs)
 {
@@ -23,8 +24,6 @@ void juego_destruir(s_GameState *gs)
 
 int seleccionar_opcion(void)
 {
-    int opcion = 0;
     printf("Elige una opcion: ");
-    scanf("%d", &opcion);
-    return opcion;
+    return leer_entero_en_rango(1, 11);
 }

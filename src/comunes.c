@@ -14,7 +14,7 @@ int leer_entero()
         while ((c = getchar()) != '\n' && c != EOF); // Limpia el buffer
         printf("\n");
         error("Debe ingresar un numero entero");
-        printf("\nIntente nuevamente: ");;
+        printf("\nIntente nuevamente: ");
     }
 
     while ((c = getchar()) != '\n' && c != EOF); // Limpia el buffer
