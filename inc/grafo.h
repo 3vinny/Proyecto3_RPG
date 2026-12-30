@@ -162,6 +162,7 @@ int grafo_grado(s_Grafo *grafo, int id);
 
 bool grafo_bfs_ruta(s_Grafo *grafo, int origen, int dest, int *ruta, int max_ruta, int *longitud);
 int *grafo_dfs_alc(s_Grafo *grafo, int origen, int *cantidad);
+void dfs_recursivo(s_Grafo *grafo, int id_actual, int *recorrido, int *cantidad);
 
 /*
  * exactamente en nivel k, sin incluir el origen

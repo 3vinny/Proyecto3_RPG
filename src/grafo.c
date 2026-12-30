@@ -444,6 +444,15 @@ bool grafo_bfs_ruta(s_Grafo *grafo, int origen, int dest, int *ruta, int max_rut
         ruta[len++] = ids[idx];
         idx = padre[idx];
     }
+    // Verificar que la ruta este completa
+    if (idx != -1)
+    {
+        free(ids);
+        free(visitado);
+        free(padre);
+        free(cola);
+        return false;
+    }
     // Invertir
     for (int i = 0; i < len / 2; i++)
     {
@@ -460,9 +469,47 @@ bool grafo_bfs_ruta(s_Grafo *grafo, int origen, int dest, int *ruta, int max_rut
     return true;
 }
 
-// DFS: todas alcanzables desde el origen incluyendo el origen
-// arreglo dinamico (hacer free) | NULL si error | cantidad: numero ids en arreglo.
-int *grafo_dfs_alc(s_Grafo *grafo, int origen, int *cantidad);
+void dfs_recursivo(s_Grafo *grafo, int id_actual, int *recorrido, int *cantidad)
+{
+    s_Vertice *v = grafo_buscar_vertice(grafo, id_actual);
+    if (v == NULL) return;
+
+    recorrido[*cantidad] = id_actual;
+    (*cantidad)++;
+
+    s_Adyacente *ady = v->adyacentes;
+
+    while (ady != NULL)
+    {
+        if (grafo_indice_por_id(recorrido, *cantidad, ady->id_vecino) == -1)
+        {
+            dfs_recursivo(grafo, ady->id_vecino, recorrido, cantidad);
+        }
+
+        ady = ady->siguiente;
+    }
+}
+
+int *grafo_dfs_alc(s_Grafo *grafo, int origen, int *cantidad)
+{
+    if (cantidad == NULL) return NULL;
+    *cantidad = 0;
+
+    if (grafo == NULL || grafo->vertices == NULL) return NULL;
+
+    int *recorrido = malloc(grafo->num_vertices * sizeof(int));
+    if (recorrido == NULL) return NULL;
+
+    dfs_recursivo(grafo, origen, recorrido, cantidad);
+
+    if (*cantidad == 0)
+    {
+        free(recorrido);
+        return NULL;
+    }
+
+    return recorrido;
+}
 
 // BFS POR NIVELES: a k pasos del origen.
 // arreglo dinamico (hacer free) | NULL si error | k=0 es origen
@@ -505,6 +552,11 @@ int *grafo_bfs_nivel(s_Grafo *grafo, int origen, int k, int *cantidad)
         free(dist); 
         free(cola);
         return NULL;
+    }
+    // Inicializar las distancias de los vertices
+    for (int i = 0; i < m; i++)
+    {
+        dist[i] = -1;
     }
     int frente = 0, fin = 0;
     cola[fin++] = i_origen;
