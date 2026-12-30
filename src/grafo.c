@@ -411,22 +411,13 @@ bool grafo_bfs_ruta(s_Grafo *grafo, int origen, int dest, int *ruta, int max_rut
         int actual = cola[frente++];
         if (actual == i_dest) break;
 
-        s_Vertice *v = grafo->vertices;
-        for (int i = 0; i < actual; i++) v = v->siguiente;
+        s_Vertice *v = grafo_vertice_por_indice(grafo, actual);
 
         // Recorrer adyacentes
         for (s_Adyacente *a = v->adyacentes; a != NULL; a = a->siguiente)
         {
             // Buscar indice del vecino en el array ids[]
-            int i_vecino = -1;
-            for (int i = 0; i < m; i++)
-            {
-                if (ids[i] == a->id_vecino)
-                {
-                    i_vecino = i;
-                    break;
-                }
-            }
+            int i_vecino = grafo_indice_por_id(ids, m, a->id_vecino);
             // Si se encontro y no visitado, encolar
             if (i_vecino >= 0 && !visitado[i_vecino])
             {
@@ -481,23 +472,11 @@ int *grafo_bfs_nivel(s_Grafo *grafo, int origen, int k, int *cantidad)
     *cantidad = 0;
     if (grafo->vertices == NULL) return NULL;
 
-    int n = grafo->num_vertices;
-    int *ids = malloc(n * sizeof(int));
-    if (ids == NULL) return NULL;
-    
     int m = 0;
-    for (s_Vertice *v = grafo->vertices; v != NULL && m < n; v = v->siguiente)
-        ids[m++] = v->id;
+    int *ids = grafo_mapear_ids(grafo, &m);
+    if (ids == NULL) return NULL;
 
-    int i_origen = -1;
-    for (int i = 0; i < m; i++)
-    {
-        if (ids[i] == origen)
-        { 
-            i_origen = i; 
-            break;
-        }
-    }
+    int i_origen = grafo_indice_por_id(ids, m, origen);
 
     if (i_origen < 0)
     { 
@@ -537,20 +516,11 @@ int *grafo_bfs_nivel(s_Grafo *grafo, int origen, int k, int *cantidad)
         int actual = cola[frente++];
         if (dist[actual] == k) continue; // no expandir más allá de k
 
-        s_Vertice *v = grafo->vertices;
-        for (int i = 0; i < actual; i++) 
-            v = v->siguiente;
+        s_Vertice *v = grafo_vertice_por_indice(grafo, actual);
+        
         for (s_Adyacente *a = v->adyacentes; a != NULL; a = a->siguiente)
         {
-            int idx = -1;
-            for (int i = 0; i < m; i++)
-            {
-                if (ids[i] == a->id_vecino)
-                { 
-                    idx = i; 
-                    break;
-                }
-            }
+            int idx = grafo_indice_por_id(ids, m, a->id_vecino);
                 
             if (idx >= 0 && !visitado[idx])
             {
