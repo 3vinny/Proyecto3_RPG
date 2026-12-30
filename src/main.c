@@ -38,10 +38,16 @@ int main(void)
             moverse_habitacion(&gs);
             sleep(1);
             break;
+        case 5:
+            explorar_habitaciones(&gs);
+            break;
         case 6:
             system("clear");
             abb_inorder(gs.abb);
             sleep(1);
+            break;
+        case 7:
+            mostrar_habitaciones_k(&gs);
             break;
         case 10:
             system("clear");

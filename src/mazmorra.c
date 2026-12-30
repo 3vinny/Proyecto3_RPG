@@ -182,3 +182,61 @@ bool cargar_mazmorra(s_GameState *gs, const char *nombre_archivo)
     fclose(f);
     return true;
 }
+
+void imprimir_recorrido(int *recorrido, int cantidad)
+{
+    for (int i = 0; i < cantidad; i++)
+    {
+        if (i > 0) 
+            printf(", ");
+        printf("%d", recorrido[i]);
+    }
+    printf("\n");
+}
+
+void explorar_habitaciones(s_GameState *gs)
+{
+    if(gs == NULL) return;
+
+    int cantidad = 0;
+    int *recorrido = grafo_dfs_alc(&gs->grafo, gs->id_actual, &cantidad);
+
+    if(recorrido == NULL)
+    {
+        error("No se pudo realizar el recorrido DFS");
+        return;
+    }
+
+    printf("Habitaciones alcanzables desde %d: ", gs->id_actual);
+    imprimir_recorrido(recorrido, cantidad);
+
+    free(recorrido);
+}
+
+void mostrar_habitaciones_k(s_GameState *gs)
+{
+    if(gs == NULL) return;
+
+    printf("Ingresa k: ");
+    int k = leer_entero();
+
+    while(k < 0)
+    {
+        error("k no puede ser negativo, intente nuevamente");
+        k = leer_entero();
+    }
+
+    int cantidad = 0;
+    int *recorrido = grafo_bfs_nivel(&gs->grafo, gs->id_actual, k, &cantidad);
+
+    if(recorrido == NULL)
+    {
+        printf("No se encontraron habitaciones a %d pasillos.\n", k);
+        return;
+    }
+
+    printf("Habitaciones a %d pasillos desde %d: ", k, gs->id_actual);
+    imprimir_recorrido(recorrido, cantidad);
+
+    free(recorrido);
+}

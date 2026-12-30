@@ -12,7 +12,7 @@ void print_menu(const char *nombre_actual, int id_actual)
     printf("\t4. Buscar ruta hacia otra habitacion\n");
     printf("\t5. Explorar habitaciones alcanzables\n");
     printf("\t6. Mostrar todas las habitaciones\n");
-    printf("\t7. Mostrar habitaciones a N pasillos\n");
+    printf("\t7. Mostrar habitaciones a k pasillos\n");
     printf("\t8. Buscar pasadizos secretos\n");
     printf("\t9. Quemar una habitacion\n");
     printf("\t10. Mostrar habitaciones visitadas\n");
