@@ -240,3 +240,53 @@ void mostrar_habitaciones_k(s_GameState *gs)
 
     free(recorrido);
 }
+
+void buscar_ruta(s_GameState *gs)
+{
+    if(gs == NULL) return;
+
+    printf("Ingresa el ID de destino: ");
+    int destino = leer_entero();
+
+    if(abb_buscar(gs->abb, destino) == NULL)
+    {
+        printf("No existe una habitacion con ese ID\n");
+        return;
+    }
+
+    int n = gs->grafo.num_vertices;
+    int *ruta = malloc(n * sizeof(int));
+
+    if(ruta == NULL)
+    {
+        error("Memoria insuficiente");
+        return;
+    }
+
+    int cant_habitaciones = 0;
+
+    if(!grafo_bfs_ruta(&gs->grafo, gs->id_actual, destino, ruta, n, &cant_habitaciones))
+    {
+        printf("No se encontro una ruta desde %d hasta %d\n", gs->id_actual, destino);
+        free(ruta);
+        return;
+    }
+
+    printf("Ruta encontrada: ");
+
+    for(int i = 0; i < cant_habitaciones; i++)
+    {
+        s_NodoAbb *habitacion = abb_buscar(gs->abb, ruta[i]);
+
+        if(i > 0) printf(" -> ");
+
+        printf("%d", ruta[i]);
+
+        if(habitacion != NULL)
+            printf(" (%s)", habitacion->dato.nombre);
+    }
+
+    printf("\nCantidad de pasillos: %d\n", cant_habitaciones - 1);
+
+    free(ruta);
+}

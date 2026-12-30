@@ -38,6 +38,9 @@ int main(void)
             moverse_habitacion(&gs);
             sleep(1);
             break;
+        case 4:
+            buscar_ruta(&gs);
+            break;
         case 5:
             explorar_habitaciones(&gs);
             break;
